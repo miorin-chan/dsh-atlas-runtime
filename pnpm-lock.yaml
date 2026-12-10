@@ -9,11 +9,11 @@ importers:
   .:
     dependencies:
       '@miorin/dsh-acp-agents':
-        specifier: link:../dsh-acp-agents
-        version: link:../dsh-acp-agents
+        specifier: 0.2.0
+        version: 0.2.0
       '@miorin/dsh-byo-service-hosts':
-        specifier: link:../dsh-byo-service-hosts
-        version: link:../dsh-byo-service-hosts
+        specifier: 0.1.0
+        version: 0.1.0
     devDependencies:
       '@deepseek-ai/cordis':
         specifier: 4.2.0-alpha.3
@@ -212,10 +212,18 @@ packages:
     cpu: [x64]
     os: [win32]
 
+  '@miorin/dsh-acp-agents@0.2.0':
+    resolution: {integrity: sha512-CnIf/TjsqLdamGDGNhUqdg/n6dwjpGSKAwglyRxkiVGeAlIkgJLs/0XZroKkKeVZqPpFDyb/iG75DhDvzqnqww==}
+    engines: {dsh: '>=0.2.3-alpha.4 <0.2.4-0'}
+
   '@miorin/dsh-aggregate@0.1.0':
     resolution: {integrity: sha512-NmLppV4XcK2+Au6yEg+uSzvKOTdc6rda9yDCSNhHH3pc5FYvI9WpE/KcEffvMZnXt26j04c35ku9ZdloaayP7w==}
     engines: {node: ^22.18.0 || >=24.11.0}
     hasBin: true
+
+  '@miorin/dsh-byo-service-hosts@0.1.0':
+    resolution: {integrity: sha512-3mB9m+2lGP1tnPerWXKg3mwsfl4M9hDgJ6LX3KGG9FJlhoVf5IRzgxv3FLtmOry3L63DFxRSJPSHNlnC4vBdjw==}
+    engines: {dsh: '>=0.2.3-alpha.4 <0.2.4-0'}
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -235,6 +243,9 @@ packages:
 
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+
+  zod@4.6.6:
+    resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
 
 snapshots:
 
@@ -327,7 +338,15 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
+  '@miorin/dsh-acp-agents@0.2.0':
+    dependencies:
+      zod: 4.6.6
+
   '@miorin/dsh-aggregate@0.1.0': {}
+
+  '@miorin/dsh-byo-service-hosts@0.1.0':
+    dependencies:
+      zod: 4.6.6
 
   '@standard-schema/spec@1.1.0': {}
 
@@ -367,3 +386,5 @@ snapshots:
   typescript@5.7.3: {}
 
   undici-types@6.21.0: {}
+
+  zod@4.6.6: {}
