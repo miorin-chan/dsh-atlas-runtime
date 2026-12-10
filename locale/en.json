@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Runtime Modular Improvement Plan",
-    "description": "Expand the left sidebar and find Background jobs above the account control to see what is running across sessions.",
+    "description": "Bridge external Service Hosts (herdr, wezterm, tmux, pm2) and external ACP coding agents on demand; both members default to off and can be enabled independently.",
     "detail": "docs/DETAIL.en.md"
   }
 }

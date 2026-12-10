@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Modularer Verbesserungsplan für die Laufzeit",
-    "description": "Klappe die linke Seitenleiste auf. Über dem Kontomenü stehen unter „Hintergrundaufgaben“ die laufenden Aufgaben aller Sitzungen.",
+    "description": "Verbindet externe Service-Hosts (herdr, wezterm, tmux, pm2) und externe ACP-Agenten bei Bedarf; beide Mitglieder sind standardmäßig deaktiviert und lassen sich einzeln schalten.",
     "detail": "docs/DETAIL.de.md"
   }
 }

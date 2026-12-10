@@ -1,68 +1,102 @@
 {
   "name": "@miorin/dsh-atlas-runtime",
-  "version": "0.1.0",
+  "version": "0.2.0",
+  "private": true,
   "license": "MIT",
   "type": "module",
-  "description": "See running jobs from all sessions above the account control in the left sidebar.",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/miorin-chan/dsh-atlas-runtime.git"
-  },
+  "description": "Bridge external Service Hosts (herdr, wezterm, tmux, pm2) and external ACP coding agents on demand while keeping each runtime opt-in.",
   "keywords": [
     "deepseek-harness",
     "dsh",
     "dsh-bundle",
-    "runtime",
-    "aggregate"
+    "aggregate",
+    "runtime"
   ],
   "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
     "./icon": "./icon.svg"
   },
   "files": [
     "aggregate.yml",
+    "client.js",
+    "index.js",
     "cordis.patch.yml",
-    "scripts/dsh-aggregate.mjs",
     "locale/*.json",
     "icon.svg",
     "README.md",
     "README.zh.md",
     "AGENTS.md",
     "AGENTS.local.md",
+    "DESIGN.md",
+    "CHANGELOG.md",
     "docs/README.md",
-    "docs/DETAIL.*.md",
-    "CHANGELOG.md"
+    "docs/DETAIL.*.md"
   ],
   "engines": {
-    "dsh": "0.2.2-rc.5"
+    "dsh": ">=0.2.3-alpha.4 <0.2.4-0",
+    "node": "^22.18.0 || >=24.11.0"
   },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
-    "build:tools": "node --input-type=module -e \"import { existsSync } from 'node:fs'; const entry = './scripts/aggregate/build.mts'; if (existsSync(entry)) await import(entry)\" --",
-    "build": "npm run --silent build:tools && node scripts/dsh-aggregate.mjs generate .",
+    "build:tools": "tsc -p tsconfig.tools.json",
+    "build": "dsh-aggregate generate . && npm run build:tools && node scripts/build.mjs",
     "prepare": "npm run build 1>&2",
+    "typecheck": "tsc -p tsconfig.json",
+    "test:unit": "node --test",
     "test": "npm run build && npm run check",
-    "check": "npm run --silent build:tools -- --check && node scripts/dsh-aggregate.mjs check .",
-    "prepublishOnly": "npm run --silent build:tools 1>&2 && node scripts/dsh-aggregate.mjs verify-release . 1>&2"
+    "check": "dsh-aggregate check . && npm run build:tools && npm run test:unit && npm run typecheck && node scripts/build.mjs --check && node scripts/sync-types.mjs --check",
+    "prepublishOnly": "dsh-aggregate verify-release . && npm run build"
   },
   "devDependencies": {
+    "@deepseek-ai/cordis": "4.2.0-alpha.3",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.2.3-alpha.4",
+    "@miorin/dsh-aggregate": "0.1.0",
+    "@types/node": "22.20.5",
     "esbuild": "0.28.2",
-    "yaml": "2.9.1"
+    "typescript": "5.7.3"
+  },
+  "dependencies": {
+    "@miorin/dsh-byo-service-hosts": "link:../dsh-byo-service-hosts",
+    "@miorin/dsh-acp-agents": "link:../dsh-acp-agents"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miorin-chan/dsh-atlas-runtime.git"
+  },
+  "homepage": "https://github.com/miorin-chan/dsh-atlas-runtime#readme",
+  "bugs": {
+    "url": "https://github.com/miorin-chan/dsh-atlas-runtime/issues"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     },
-    "aggregate": {
-      "plugins": [
-        "@miorin/dsh-background-jobs-sidebar"
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-plugin-manager",
+        "@deepseek-ai/dsh-client-ui-slots"
       ]
+    },
+    "aggregate": {
+      "version": 1,
+      "runtimeRowId": "dsh-atlas-runtime",
+      "plugins": [
+        "@miorin/dsh-byo-service-hosts",
+        "@miorin/dsh-acp-agents"
+      ],
+      "defaults": {
+        "@miorin/dsh-byo-service-hosts": false,
+        "@miorin/dsh-acp-agents": false
+      }
     }
-  },
-  "dependencies": {
-    "@miorin/dsh-background-jobs-sidebar": "0.1.0"
   }
 }

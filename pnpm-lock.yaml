@@ -8,18 +8,53 @@ importers:
 
   .:
     dependencies:
-      '@miorin/dsh-background-jobs-sidebar':
+      '@miorin/dsh-acp-agents':
+        specifier: link:../dsh-acp-agents
+        version: link:../dsh-acp-agents
+      '@miorin/dsh-byo-service-hosts':
+        specifier: link:../dsh-byo-service-hosts
+        version: link:../dsh-byo-service-hosts
+    devDependencies:
+      '@deepseek-ai/cordis':
+        specifier: 4.2.0-alpha.3
+        version: 4.2.0-alpha.3
+      '@deepseek-ai/dsh-client-ui-primitives':
+        specifier: 0.2.3-alpha.4
+        version: 0.2.3-alpha.4(@deepseek-ai/cordis@4.2.0-alpha.3)
+      '@miorin/dsh-aggregate':
         specifier: 0.1.0
         version: 0.1.0
-    devDependencies:
+      '@types/node':
+        specifier: 22.20.5
+        version: 22.20.5
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
-      yaml:
-        specifier: 2.9.1
-        version: 2.9.1
+      typescript:
+        specifier: 5.7.3
+        version: 5.7.3
 
 packages:
+
+  '@deepseek-ai/cordis@4.2.0-alpha.3':
+    resolution: {integrity: sha512-ouJHIPn844K9kHUsqy48NDlzdHjZtX+tOrqUkPVcNwo5MJ/p7K495Mc3/W3w491TlUlDKl42oFUoq4ykERnKnw==}
+    hasBin: true
+    peerDependencies:
+      '@deepseek-ai/cordis-plugin-include': ~1.2.0-alpha.3
+      '@deepseek-ai/cordis-plugin-loader': ~1.2.0-alpha.3
+    peerDependenciesMeta:
+      '@deepseek-ai/cordis-plugin-include':
+        optional: true
+      '@deepseek-ai/cordis-plugin-loader':
+        optional: true
+
+  '@deepseek-ai/cosmokit@1.10.0-alpha.3':
+    resolution: {integrity: sha512-QA2nUuwjTq+K5898sZ3N3xSyxXRX2Skr00saAKTpFF9Vk0WlT5xD8TxntW5Ic2LY1jm7kovfqwG6kEiwy8/kDA==}
+
+  '@deepseek-ai/dsh-client-ui-primitives@0.2.3-alpha.4':
+    resolution: {integrity: sha512-wKT/QrJ+z9NDk3bVqnAo9nH/yr5GnodlQikV8HeTFz6kc+4vms48kYI/zEgcIS8c6jInIm8nNEoCoudN5PHS5Q==}
+    peerDependencies:
+      '@deepseek-ai/cordis': ~4.2.0-alpha.3
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -177,21 +212,42 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@miorin/dsh-background-jobs-sidebar@0.1.0':
-    resolution: {integrity: sha512-7pDgVR6E/iIrtb5n8/qehNaNguiOlPMjuh15RQdO3yigSNJ540sNSgCSi0FYM63i/CWTe+z6D4vqhosUDuwpSQ==}
-    engines: {dsh: 0.2.2-rc.5}
+  '@miorin/dsh-aggregate@0.1.0':
+    resolution: {integrity: sha512-NmLppV4XcK2+Au6yEg+uSzvKOTdc6rda9yDCSNhHH3pc5FYvI9WpE/KcEffvMZnXt26j04c35ku9ZdloaayP7w==}
+    engines: {node: ^22.18.0 || >=24.11.0}
+    hasBin: true
+
+  '@standard-schema/spec@1.1.0':
+    resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
+
+  '@types/node@22.20.5':
+    resolution: {integrity: sha512-U2+DNr+wSjpsTS/wZGYHq7GcwfuSmKiKvoPvK22zwTlRhU91yOniN4qRR5KhIjvif7ysw/dz/hKmfDH0Ris4aA==}
 
   esbuild@0.28.2:
     resolution: {integrity: sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==}
     engines: {node: '>=18'}
     hasBin: true
 
-  yaml@2.9.1:
-    resolution: {integrity: sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw==}
-    engines: {node: '>= 14.6'}
+  typescript@5.7.3:
+    resolution: {integrity: sha512-84MVSjMEHP+FQRPy3pX9sTVV/INIex71s9TL2Gm5FG/WG1SqXeKyZ0k7/blY/4FdOzI12CBy1vGc4og/eus0fw==}
+    engines: {node: '>=14.17'}
     hasBin: true
 
+  undici-types@6.21.0:
+    resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
+
 snapshots:
+
+  '@deepseek-ai/cordis@4.2.0-alpha.3':
+    dependencies:
+      '@deepseek-ai/cosmokit': 1.10.0-alpha.3
+      '@standard-schema/spec': 1.1.0
+
+  '@deepseek-ai/cosmokit@1.10.0-alpha.3': {}
+
+  '@deepseek-ai/dsh-client-ui-primitives@0.2.3-alpha.4(@deepseek-ai/cordis@4.2.0-alpha.3)':
+    dependencies:
+      '@deepseek-ai/cordis': 4.2.0-alpha.3
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
@@ -271,7 +327,13 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@miorin/dsh-background-jobs-sidebar@0.1.0': {}
+  '@miorin/dsh-aggregate@0.1.0': {}
+
+  '@standard-schema/spec@1.1.0': {}
+
+  '@types/node@22.20.5':
+    dependencies:
+      undici-types: 6.21.0
 
   esbuild@0.28.2:
     optionalDependencies:
@@ -302,4 +364,6 @@ snapshots:
       '@esbuild/win32-ia32': 0.28.2
       '@esbuild/win32-x64': 0.28.2
 
-  yaml@2.9.1: {}
+  typescript@5.7.3: {}
+
+  undici-types@6.21.0: {}

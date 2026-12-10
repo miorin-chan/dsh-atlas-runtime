@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "运行时模块化改良计划",
-    "description": "展开左侧边栏，在账号控件上方的「后台任务」查看各会话中正在运行的任务。",
+    "description": "按需桥接外部常驻服务宿主（herdr、wezterm、tmux、pm2）与外部 ACP 智能体委派及多轮会话；两项能力默认关闭，可独立开启。",
     "detail": "docs/DETAIL.zh.md"
   }
 }

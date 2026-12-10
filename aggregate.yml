@@ -1,9 +1,15 @@
 name: '@miorin/dsh-atlas-runtime'
-version: 0.1.0
-description: 'See running jobs from all sessions above the account control in the left sidebar.'
+version: 0.2.0
+private: true
+description: 'Bridge external Service Hosts (herdr, wezterm, tmux, pm2) and external ACP coding agents on demand while keeping each runtime opt-in.'
 license: MIT
 engines:
-  dsh: '0.2.2-rc.5'
+  dsh: '>=0.2.3-alpha.4 <0.2.4-0'
+  node: '^22.18.0 || >=24.11.0'
 plugins:
-  - name: '@miorin/dsh-background-jobs-sidebar'
-    spec: 0.1.0
+  - name: '@miorin/dsh-byo-service-hosts'
+    spec: link:../dsh-byo-service-hosts
+    enabled: false
+  - name: '@miorin/dsh-acp-agents'
+    spec: link:../dsh-acp-agents
+    enabled: false

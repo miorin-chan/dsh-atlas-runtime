@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Plano de melhoria modular do ambiente de execução",
-    "description": "Expanda a barra lateral esquerda. Em «Tarefas em segundo plano», acima do menu da conta, você vê as tarefas em execução de todas as sessões.",
+    "description": "Integra Service Hosts externos (herdr, wezterm, tmux, pm2) e agentes ACP externos sob demanda; ambos os membros vêm desativados por padrão e podem ser ativados separadamente.",
     "detail": "docs/DETAIL.pt.md"
   }
 }

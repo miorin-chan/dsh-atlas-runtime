@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Plan d’amélioration modulaire de l’environnement d’exécution",
-    "description": "Déployez la barre latérale gauche. Au-dessus du menu du compte, « Tâches en arrière-plan » affiche les tâches en cours de toutes les sessions.",
+    "description": "Connecte à la demande vos hôtes de services externes (herdr, wezterm, tmux, pm2) et agents ACP externes ; les deux membres sont désactivés par défaut et activables séparément.",
     "detail": "docs/DETAIL.fr.md"
   }
 }

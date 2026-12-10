@@ -1,5 +1,6 @@
 # esbuild uses the platform binary from its optional dependencies.
 allowBuilds:
-  "esbuild@0.28.2": false
+  'esbuild@0.28.2': false
+
 minimumReleaseAgeExclude:
-  - '@miorin/dsh-background-jobs-sidebar@0.1.0'
+  - '@miorin/dsh-aggregate@0.1.0'

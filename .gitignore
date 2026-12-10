@@ -1,5 +1,12 @@
 /node_modules/
-/scripts/dsh-aggregate.mjs
-/scripts/dsh-aggregate.mjs.*.tmp
+/index.js
+/client.js
+/scripts/build.mjs
+/scripts/sync-types.mjs
+/.npm-cache/
+/.pnpm-cache/
+/.pnpm-state/
+/.pnpm-store/
+/.prek/
 *.tgz
 .DS_Store

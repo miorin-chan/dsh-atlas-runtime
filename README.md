@@ -2,10 +2,8 @@
 
 [简体中文](README.zh.md)
 
-See running jobs from all sessions above the account control in the left sidebar.
-Select a job with a known session to open its conversation.
+Bridge external Service Hosts (`herdr`, `wezterm`, `tmux`, `pm2`) and external ACP coding
+agents on demand from one plugin card.
+Both members default to off and can be toggled independently.
 
-In DeepSeek Harness `0.2.2-rc.5`, enable **Runtime Modular Improvement Plan** in **Modular Improvement Plan Manager**.
-For a direct installation, open **Plugins → Add plugin** and enter `@miorin/dsh-atlas-runtime`.
-
-[Development and verification](docs/README.md#local-development)
+[Maintenance and setup](docs/README.md)
