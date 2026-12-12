@@ -4,12 +4,12 @@ private: false
 description: 'Bridge external Service Hosts (herdr, wezterm, tmux, pm2) and external ACP coding agents on demand while keeping each runtime opt-in.'
 license: MIT
 engines:
-  dsh: '>=0.2.3-alpha.4 <0.2.4-0'
+  dsh: '>=0.3.0-alpha.1 <0.3.1-0'
   node: '^22.18.0 || >=24.11.0'
 plugins:
   - name: '@miorin/dsh-byo-service-hosts'
-    spec: 0.1.0
+    spec: link:../dsh-byo-service-hosts
     enabled: false
   - name: '@miorin/dsh-acp-agents'
-    spec: 0.2.0
+    spec: link:../dsh-acp-agents
     enabled: false

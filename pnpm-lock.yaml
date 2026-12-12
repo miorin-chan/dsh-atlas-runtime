@@ -9,18 +9,18 @@ importers:
   .:
     dependencies:
       '@miorin/dsh-acp-agents':
-        specifier: 0.2.0
-        version: 0.2.0
+        specifier: link:../dsh-acp-agents
+        version: link:../dsh-acp-agents
       '@miorin/dsh-byo-service-hosts':
-        specifier: 0.1.0
-        version: 0.1.0
+        specifier: link:../dsh-byo-service-hosts
+        version: link:../dsh-byo-service-hosts
     devDependencies:
       '@deepseek-ai/cordis':
-        specifier: 4.2.0-alpha.3
-        version: 4.2.0-alpha.3
+        specifier: 4.2.0-alpha.4
+        version: 4.2.0-alpha.4
       '@deepseek-ai/dsh-client-ui-primitives':
-        specifier: 0.2.3-alpha.4
-        version: 0.2.3-alpha.4(@deepseek-ai/cordis@4.2.0-alpha.3)
+        specifier: 0.3.0-alpha.1
+        version: 0.3.0-alpha.1(@deepseek-ai/cordis@4.2.0-alpha.4)
       '@miorin/dsh-aggregate':
         specifier: 0.1.0
         version: 0.1.0
@@ -36,25 +36,25 @@ importers:
 
 packages:
 
-  '@deepseek-ai/cordis@4.2.0-alpha.3':
-    resolution: {integrity: sha512-ouJHIPn844K9kHUsqy48NDlzdHjZtX+tOrqUkPVcNwo5MJ/p7K495Mc3/W3w491TlUlDKl42oFUoq4ykERnKnw==}
+  '@deepseek-ai/cordis@4.2.0-alpha.4':
+    resolution: {integrity: sha512-B9ccNvb1Kni11GvTuKKio+lw0MMnkGwBwLu2EC3z2l/CfxQyRdPntkUHgLtgvqSSfWo1OqB2hkFLHveIGRyX5g==}
     hasBin: true
     peerDependencies:
-      '@deepseek-ai/cordis-plugin-include': ~1.2.0-alpha.3
-      '@deepseek-ai/cordis-plugin-loader': ~1.2.0-alpha.3
+      '@deepseek-ai/cordis-plugin-include': ~1.2.0-alpha.4
+      '@deepseek-ai/cordis-plugin-loader': ~1.2.0-alpha.4
     peerDependenciesMeta:
       '@deepseek-ai/cordis-plugin-include':
         optional: true
       '@deepseek-ai/cordis-plugin-loader':
         optional: true
 
-  '@deepseek-ai/cosmokit@1.10.0-alpha.3':
-    resolution: {integrity: sha512-QA2nUuwjTq+K5898sZ3N3xSyxXRX2Skr00saAKTpFF9Vk0WlT5xD8TxntW5Ic2LY1jm7kovfqwG6kEiwy8/kDA==}
+  '@deepseek-ai/cosmokit@1.10.0-alpha.4':
+    resolution: {integrity: sha512-6Eh0eYtMG3tEn0lvwqG5IR7t2itMDtVL+/KhUKzIKEZq0l1ctJRyNH232LHSQxgQlDkySrs9IX4Is8mxGJS0cg==}
 
-  '@deepseek-ai/dsh-client-ui-primitives@0.2.3-alpha.4':
-    resolution: {integrity: sha512-wKT/QrJ+z9NDk3bVqnAo9nH/yr5GnodlQikV8HeTFz6kc+4vms48kYI/zEgcIS8c6jInIm8nNEoCoudN5PHS5Q==}
+  '@deepseek-ai/dsh-client-ui-primitives@0.3.0-alpha.1':
+    resolution: {integrity: sha512-fm24PbkbwFifP8xum8HAcDhtOixEa3drh+zHjkNNCnCGjVgkfKwMDRnseluLR3LDQAsGJmTYRzL7KeWhIBhFhg==}
     peerDependencies:
-      '@deepseek-ai/cordis': ~4.2.0-alpha.3
+      '@deepseek-ai/cordis': ~4.2.0-alpha.4
 
   '@esbuild/aix-ppc64@0.28.2':
     resolution: {integrity: sha512-XExcO+dvLKvVtNTibSTBej1NCAbaGhWn9Ww1ZPx80qsahhPFe/8jgWP0IchNe0F3HwkU7n8ejhH8bjonqht8mQ==}
@@ -212,18 +212,10 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@miorin/dsh-acp-agents@0.2.0':
-    resolution: {integrity: sha512-CnIf/TjsqLdamGDGNhUqdg/n6dwjpGSKAwglyRxkiVGeAlIkgJLs/0XZroKkKeVZqPpFDyb/iG75DhDvzqnqww==}
-    engines: {dsh: '>=0.2.3-alpha.4 <0.2.4-0'}
-
   '@miorin/dsh-aggregate@0.1.0':
     resolution: {integrity: sha512-NmLppV4XcK2+Au6yEg+uSzvKOTdc6rda9yDCSNhHH3pc5FYvI9WpE/KcEffvMZnXt26j04c35ku9ZdloaayP7w==}
     engines: {node: ^22.18.0 || >=24.11.0}
     hasBin: true
-
-  '@miorin/dsh-byo-service-hosts@0.1.0':
-    resolution: {integrity: sha512-3mB9m+2lGP1tnPerWXKg3mwsfl4M9hDgJ6LX3KGG9FJlhoVf5IRzgxv3FLtmOry3L63DFxRSJPSHNlnC4vBdjw==}
-    engines: {dsh: '>=0.2.3-alpha.4 <0.2.4-0'}
 
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
@@ -244,21 +236,18 @@ packages:
   undici-types@6.21.0:
     resolution: {integrity: sha512-iwDZqg0QAGrg9Rav5H4n0M64c3mkR59cJ6wQp+7C4nI0gsmExaedaYLNO44eT4AtBBwjbTiGPMlt2Md0T9H9JQ==}
 
-  zod@4.6.6:
-    resolution: {integrity: sha512-4UmzQUF5fxvfcYHlbjBmejU+w+hbDnWFx4aS8kBx7nPBHcO2SqPbpAG8snbdg+Xse4pRefR98hgjFgIMCI/UhA==}
-
 snapshots:
 
-  '@deepseek-ai/cordis@4.2.0-alpha.3':
+  '@deepseek-ai/cordis@4.2.0-alpha.4':
     dependencies:
-      '@deepseek-ai/cosmokit': 1.10.0-alpha.3
+      '@deepseek-ai/cosmokit': 1.10.0-alpha.4
       '@standard-schema/spec': 1.1.0
 
-  '@deepseek-ai/cosmokit@1.10.0-alpha.3': {}
+  '@deepseek-ai/cosmokit@1.10.0-alpha.4': {}
 
-  '@deepseek-ai/dsh-client-ui-primitives@0.2.3-alpha.4(@deepseek-ai/cordis@4.2.0-alpha.3)':
+  '@deepseek-ai/dsh-client-ui-primitives@0.3.0-alpha.1(@deepseek-ai/cordis@4.2.0-alpha.4)':
     dependencies:
-      '@deepseek-ai/cordis': 4.2.0-alpha.3
+      '@deepseek-ai/cordis': 4.2.0-alpha.4
 
   '@esbuild/aix-ppc64@0.28.2':
     optional: true
@@ -338,15 +327,7 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
-  '@miorin/dsh-acp-agents@0.2.0':
-    dependencies:
-      zod: 4.6.6
-
   '@miorin/dsh-aggregate@0.1.0': {}
-
-  '@miorin/dsh-byo-service-hosts@0.1.0':
-    dependencies:
-      zod: 4.6.6
 
   '@standard-schema/spec@1.1.0': {}
 
@@ -386,5 +367,3 @@ snapshots:
   typescript@5.7.3: {}
 
   undici-types@6.21.0: {}
-
-  zod@4.6.6: {}
