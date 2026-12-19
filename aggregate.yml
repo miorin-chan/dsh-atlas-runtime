@@ -1,5 +1,5 @@
 name: '@miorin/dsh-atlas-runtime'
-version: 0.2.1
+version: 0.2.2
 private: false
 description: 'Bridge external Service Hosts (herdr, wezterm, tmux, pm2) and external ACP coding agents on demand while keeping each runtime opt-in.'
 license: MIT
@@ -11,5 +11,5 @@ plugins:
     spec: 0.1.1
     enabled: false
   - name: '@miorin/dsh-acp-agents'
-    spec: 0.2.1
+    spec: 0.2.2
     enabled: false

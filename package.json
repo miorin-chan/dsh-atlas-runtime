@@ -1,6 +1,6 @@
 {
   "name": "@miorin/dsh-atlas-runtime",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "license": "MIT",
   "type": "module",
   "description": "Bridge external Service Hosts (herdr, wezterm, tmux, pm2) and external ACP coding agents on demand while keeping each runtime opt-in.",
@@ -60,7 +60,7 @@
     "typescript": "5.7.3"
   },
   "dependencies": {
-    "@miorin/dsh-acp-agents": "0.2.1",
+    "@miorin/dsh-acp-agents": "0.2.2",
     "@miorin/dsh-byo-service-hosts": "0.1.1"
   },
   "repository": {

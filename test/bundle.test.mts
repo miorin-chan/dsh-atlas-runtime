@@ -85,7 +85,7 @@ test('inserts both opt-in runtime member rows in order plus the aggregate runtim
   const manifest = JSON.parse(await read('package.json'))
   const names = members.map(({ id }) => `@miorin/${id}`)
   assert.equal(manifest.name, '@miorin/dsh-atlas-runtime')
-  assert.equal(manifest.version, '0.2.1')
+  assert.equal(manifest.version, '0.2.2')
   assert.equal(manifest.publishConfig?.access, 'public')
   assert.equal(manifest.exports['.'], './index.js')
   assert.equal(manifest.exports['./client'], './client.js')
